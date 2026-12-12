@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"><body>
+<aside class="sidebar" th:fragment="sidebar">
+ <p class="sidebar-label">KHÔNG GIAN CỦA BẠN</p>
+ <nav class="site-nav" aria-label="Điều hướng chính">
+  <a th:if="${signedIn}" th:href="@{/home}" th:attr="aria-current=${currentPath == '/home'} ? 'page' : null"><span class="nav-mark" aria-hidden="true">01</span>Trang chủ</a>
+  <a th:if="${admin}" th:href="@{/admin}" th:attr="aria-current=${currentPath == '/admin'} ? 'page' : null"><span class="nav-mark" aria-hidden="true">02</span>Tổng quan</a>
+  <a th:if="${admin}" th:href="@{/admin/categories}" th:attr="aria-current=${#strings.startsWith(currentPath, '/admin/categories')} ? 'page' : null"><span class="nav-mark" aria-hidden="true">03</span>Danh mục</a>
+  <a th:if="${admin}" th:href="@{/admin/users}" th:attr="aria-current=${#strings.startsWith(currentPath, '/admin/users')} ? 'page' : null"><span class="nav-mark" aria-hidden="true">04</span>Tài khoản</a>
+  <a th:unless="${signedIn}" th:href="@{/login}" th:attr="aria-current=${currentPath == '/login'} ? 'page' : null"><span class="nav-mark" aria-hidden="true">01</span>Đăng nhập</a>
+  <a th:unless="${signedIn}" th:href="@{/register}" th:attr="aria-current=${currentPath == '/register'} ? 'page' : null"><span class="nav-mark" aria-hidden="true">02</span>Đăng ký</a>
+ </nav>
+ <div class="sidebar-note"><div class="note-decoration" aria-hidden="true">V</div><span class="eyebrow">SẮP XẾP MỖI NGÀY</span><h2>Gọn gàng hơn.<br>Dễ tìm hơn.</h2><p>Chăm chút từng danh mục trong không gian của bạn.</p></div>
+ <div class="sidebar-session" th:if="${signedIn}"><span class="session-label">Đang đăng nhập</span><strong th:text="${loginName}"></strong><form method="post" th:action="@{/logout}"><button class="btn secondary full">Đăng xuất</button></form></div>
+</aside></body></html>

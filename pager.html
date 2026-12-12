@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"><body>
+<div class="pagination" th:fragment="pager(result, path, q)">
+ <span class="muted"><span th:text="|${result.totalElements} kết quả|">0 kết quả</span> · <span th:text="|Trang ${result.totalPages == 0 ? 1 : result.number + 1}/${result.totalPages == 0 ? 1 : result.totalPages}|"></span></span>
+ <nav class="page-links" aria-label="Phân trang" th:if="${result.totalPages > 1}" th:with="start=${T(java.lang.Math).max(0, result.number - 2)},end=${T(java.lang.Math).min(result.totalPages - 1, result.number + 2)}">
+  <a class="page-btn" th:if="${result.hasPrevious()}" th:href="@{${path}(q=${q},page=0,size=${result.size})}" aria-label="Trang đầu">Đầu</a>
+  <a class="page-btn" th:if="${result.hasPrevious()}" th:href="@{${path}(q=${q},page=${result.number - 1},size=${result.size})}">Trước</a>
+  <a class="page-btn" th:each="n : ${#numbers.sequence(start,end)}" th:classappend="${n == result.number} ? 'active'" th:attr="aria-current=${n == result.number ? 'page' : null}" th:href="@{${path}(q=${q},page=${n},size=${result.size})}" th:text="${n + 1}"></a>
+  <a class="page-btn" th:if="${result.hasNext()}" th:href="@{${path}(q=${q},page=${result.number + 1},size=${result.size})}">Sau</a>
+  <a class="page-btn" th:if="${result.hasNext()}" th:href="@{${path}(q=${q},page=${result.totalPages - 1},size=${result.size})}" aria-label="Trang cuối">Cuối</a>
+ </nav>
+</div></body></html>

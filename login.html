@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/main}">
+<head><title>Đăng nhập</title></head>
+<body><section layout:fragment="content">
+
+<section class="auth-layout"><div class="auth-intro"><div class="eyebrow">CHÀO BẠN, MỘT NGÀY THẬT ĐẸP</div><h1>Sắp xếp gọn gàng.<br>Tìm kiếm dễ dàng.</h1><p>Một không gian nhẹ nhàng để quản lý danh mục và tài khoản. Hãy đăng nhập để bắt đầu.</p><div class="intro-note"><strong th:text="${studentName}"></strong><br><span th:text="|MSSV: ${studentId}|"></span></div></div>
+<div class="card auth-card"><div class="eyebrow">VY · CATALOG</div><h2>Đăng nhập</h2><p class="muted">Nhập thông tin tài khoản của bạn.</p>
+ <div class="alert danger" role="alert" th:if="${param.error != null}">Tên đăng nhập hoặc mật khẩu không đúng, hoặc tài khoản đã bị khóa.</div>
+ <div class="alert success" th:if="${param.logout != null}">Bạn đã đăng xuất.</div>
+ <div class="alert danger" th:if="${param.changed != null}">Tài khoản đã thay đổi. Vui lòng đăng nhập lại.</div>
+ <form method="post" th:action="@{/login}"><label for="username">Tên đăng nhập</label><input id="username" name="username" autocomplete="username" required maxlength="40" autofocus><label for="password">Mật khẩu</label><input id="password" name="password" type="password" autocomplete="current-password" required><button class="btn primary full">Đăng nhập</button></form>
+ <p class="auth-switch">Chưa có tài khoản? <a th:href="@{/register}">Đăng ký ngay</a></p>
+</div></section>
+</section></body></html>

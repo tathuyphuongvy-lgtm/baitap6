@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/main}">
+<head><title>Trang chủ</title></head>
+<body><section layout:fragment="content">
+
+<section class="page-heading"><div><div class="eyebrow">PHIÊN LÀM VIỆC</div><h1 th:text="|Xin chào, ${account.fullName}.|"></h1><p class="muted">Bạn đã đăng nhập thành công.</p></div><span class="badge purple" th:text="${account.role}"></span></section>
+<div class="card"><h2>Thông tin tài khoản</h2><dl><dt>Tên đăng nhập</dt><dd th:text="${account.username}"></dd><dt>Email</dt><dd th:text="${account.email}"></dd><dt>Vai trò</dt><dd th:text="${account.role}"></dd></dl>
+<div class="actions" th:if="${admin}"><a class="btn primary" th:href="@{/admin/categories}">Quản lý danh mục →</a><a class="btn secondary" th:href="@{/admin}">Tổng quan quản trị</a></div><div class="alert info" th:unless="${admin}">Tài khoản USER đã sẵn sàng. Các chức năng quản trị chỉ dành cho ADMIN.</div></div>
+</section></body></html>

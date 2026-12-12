@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/main}">
+<head><title>Thêm / sửa tài khoản</title></head>
+<body><section layout:fragment="content">
+
+<section class="page-heading"><div><div class="eyebrow">QUẢN TRỊ / USER</div><h1 th:text="${editing} ? 'Chỉnh sửa tài khoản' : 'Thêm mới tài khoản'"></h1><p class="muted">Các trường có dấu * là bắt buộc.</p></div></section>
+<div class="card form-card"><form th:object="${form}" th:action="${editing} ? @{/admin/users/{id}(id=${recordId})} : @{/admin/users}" method="post">
+ <div th:replace="~{fragments/errors :: errors}"></div>
+ <div class="form-grid"><div><label for="username">Tên đăng nhập *</label><input id="username" th:field="*{username}" required maxlength="40"><small>3–40 ký tự: chữ, số, dấu _ . -</small></div><div><label for="fullName">Họ và tên *</label><input id="fullName" th:field="*{fullName}" required maxlength="100"></div></div>
+ <label for="email">Email *</label><input id="email" th:field="*{email}" type="email" required maxlength="120">
+ <label for="password" th:text="${editing} ? 'Mật khẩu (để trống để giữ mật khẩu hiện tại)' : 'Mật khẩu *'"></label><input id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" th:required="${!editing}"><small>Ít nhất 8 ký tự, tối đa 72 byte UTF-8. Bắt buộc khi thêm mới.</small>
+ <label for="role">Vai trò *</label><select id="role" th:field="*{role}"><option th:each="r : ${roles}" th:value="${r}" th:text="${r}"></option></select>
+ <label class="checkbox"><input type="checkbox" th:field="*{enabled}"> Cho phép hoạt động</label>
+ <div class="actions form-actions"><button class="btn primary">Lưu tài khoản</button><a class="btn secondary" th:href="@{/admin/users}">Hủy</a></div>
+</form></div>
+</section></body></html>

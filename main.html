@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">Vy · Catalog</title>
+ <link rel="preload" th:href="@{/fonts/NotoSans-Regular.ttf}" as="font" type="font/ttf" crossorigin>
+ <link rel="preload" th:href="@{/fonts/NotoSans-Bold.ttf}" as="font" type="font/ttf" crossorigin>
+ <link rel="stylesheet" th:href="@{/css/app.css(v='20261130-font2')}">
+</head>
+<body>
+ <header th:replace="~{fragments/header :: header}"></header>
+ <div class="workspace">
+  <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+  <main class="container" id="main-content">
+   <div class="alert success" role="status" th:if="${success}" th:text="${success}"></div>
+   <div class="alert danger" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+   <section layout:fragment="content"></section>
+  </main>
+ </div>
+ <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body></html>

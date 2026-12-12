@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"><body>
+<header class="site-header" th:fragment="header">
+ <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+ <a class="brand" th:href="@{/}"><span class="brand-icon">Vy.</span><span>CATALOG<small>Không gian quản lý</small></span></a>
+ <div class="header-caption"><span>BÀI TẬP CÁ NHÂN</span><strong>Lập trình Web</strong></div>
+ <div class="student-identity">
+  <div class="student-copy"><strong th:text="${studentName}">Tạ Thùy Phương Vy</strong><span th:text="|MSSV · ${studentId}|">MSSV · 24110069</span></div>
+  <img class="student-photo" th:src="@{${studentPhoto}}" th:alt="|Ảnh của ${studentName}|" width="70" height="70">
+ </div>
+</header></body></html>

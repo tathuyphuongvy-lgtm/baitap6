@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/main}">
+<head><title>Tổng quan</title></head>
+<body><section layout:fragment="content">
+
+<section class="page-heading"><div><div class="eyebrow">GÓC LÀM VIỆC</div><h1>Tổng quan quản trị<span class="title-dot">.</span></h1><p class="muted">Theo dõi và quản lý dữ liệu của hệ thống.</p></div><span class="badge purple">ADMIN</span></section>
+<div class="stats"><article class="card stat"><span>Danh mục</span><strong th:text="${categoryCount}"></strong><a th:href="@{/admin/categories}">Quản lý Category →</a></article><article class="card stat"><span>Tài khoản</span><strong th:text="${userCount}"></strong><a th:href="@{/admin/users}">Quản lý User →</a></article><article class="card stat"><span>Quản trị viên</span><strong th:text="${adminCount}"></strong><span class="muted">Tài khoản có vai trò ADMIN</span></article></div>
+<div class="card"><h2>Bắt đầu quản lý</h2><p class="muted">Thêm mới, xem chi tiết, chỉnh sửa và xóa danh mục. Dùng từ khóa và bộ chọn số dòng để tra cứu nhanh.</p><div class="actions"><a class="btn primary" th:href="@{/admin/categories/new}">+ Thêm danh mục</a><a class="btn secondary" th:href="@{/admin/categories}">Xem danh sách</a></div></div>
+</section></body></html>

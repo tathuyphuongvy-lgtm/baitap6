@@ -1,0 +1,22 @@
+BAI TAP CA NHAN - THYMELEAF CATEGORY
+Ta Thuy Phuong Vy - MSSV: 24110069
+
+1. Giai nen toan bo ZIP.
+2. Cai JDK 21 neu may chua co.
+3. Mo thu muc springboot4-thymeleaf-category-vy.
+4. Nhan dup scripts\run-demo.bat.
+5. Cho Started AdminApplication, mo http://localhost:8080.
+6. Dang nhap: admin / Admin@123.
+7. Bam Danh muc de them, xem chi tiet, sua, xoa, tim kiem va phan trang.
+
+Anh ca nhan da co trong header; ho ten va MSSV da co trong footer.
+Lan dau chay tu ma nguon can Internet de Maven tai thu vien.
+Sua ma nguon xong: chay scripts\build.bat de cap nhat JAR trong dist.
+Chi tiet va cau hinh MySQL: xem README.md.
+
+BAN DA SUA FONT TIENG VIET:
+- Dung server cu bang Ctrl+C truoc khi chay ban nay.
+- Giai nen lai ZIP moi, mo dung thu muc du an moi.
+- Chay scripts\run-demo.bat hoac .\mvnw.cmd spring-boot:run.
+- Tren trinh duyet, nhan Ctrl+F5 de tai lai giao dien.
+- Font Noto Sans da duoc nhung san; khong can cai font tren Windows.

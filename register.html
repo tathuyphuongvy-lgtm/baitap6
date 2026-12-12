@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/main}">
+<head><title>Đăng ký</title></head>
+<body><section layout:fragment="content">
+
+<div class="card form-card auth-register"><div class="eyebrow">TÀI KHOẢN MỚI</div><h1>Đăng ký</h1><p class="muted">Tài khoản mới có quyền người dùng (USER).</p>
+<form method="post" th:action="@{/register}" th:object="${form}">
+ <div th:replace="~{fragments/errors :: errors}"></div>
+ <label for="fullName">Họ và tên</label><input id="fullName" th:field="*{fullName}" maxlength="100" required autocomplete="name">
+ <label for="username">Tên đăng nhập</label><input id="username" th:field="*{username}" maxlength="40" required autocomplete="username"><small>3–40 ký tự: chữ, số, dấu _ . -</small>
+ <label for="email">Email</label><input id="email" th:field="*{email}" type="email" maxlength="120" required autocomplete="email">
+ <label for="password">Mật khẩu</label><input id="password" name="password" type="password" minlength="8" maxlength="72" required autocomplete="new-password"><small>Ít nhất 8 ký tự, tối đa 72 byte UTF-8.</small>
+ <label for="confirmPassword">Nhập lại mật khẩu</label><input id="confirmPassword" name="confirmPassword" type="password" required autocomplete="new-password">
+ <button class="btn primary full">Tạo tài khoản</button>
+</form><p class="auth-switch">Đã có tài khoản? <a th:href="@{/login}">Đăng nhập</a></p></div>
+</section></body></html>
